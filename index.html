@@ -397,6 +397,115 @@ const movies = [
 ["Spider-Man: Brand New Day",2026,["MCU"]],
 ["Avengers: Doomsday",2026,["MCU"]]
 ];
+// =====================================
+// POSTERS
+// =====================================
+
+const posters = {
+
+  // 2000 - 2006
+  "X-Men": "",
+  "X2: X-Men United": "",
+  "X-Men: The Last Stand": "",
+
+  // 2008 - 2010
+  "Iron Man": "",
+  "The Incredible Hulk": "",
+  "X-Men Origins: Wolverine": "",
+  "Iron Man 2": "",
+
+  // 2011 - 2013
+  "Thor": "",
+  "Captain America: The First Avenger": "",
+  "X-Men: First Class": "",
+  "The Avengers": "",
+  "Iron Man 3": "",
+  "Thor: The Dark World": "",
+  "The Wolverine": "",
+
+  // 2014
+  "X-Men: Days of Future Past": "",
+  "Captain America: The Winter Soldier": "",
+  "Guardians of the Galaxy": "",
+
+  // 2015
+  "Daredevil": "",
+  "Jessica Jones": "",
+  "Avengers: Age of Ultron": "",
+  "Ant-Man": "",
+
+  // 2016
+  "Deadpool": "",
+  "X-Men: Apocalypse": "",
+  "Luke Cage": "",
+  "Captain America: Civil War": "",
+  "Doctor Strange": "",
+
+  // 2017
+  "Iron Fist": "",
+  "The Defenders": "",
+  "The Punisher": "",
+  "Logan": "",
+  "Guardians of the Galaxy Vol. 2": "",
+  "Spider-Man: Homecoming": "",
+  "Thor: Ragnarok": "",
+
+  // 2018
+  "Black Panther": "",
+  "Avengers: Infinity War": "",
+  "Ant-Man and the Wasp": "",
+  "Deadpool 2": "",
+
+  // 2019
+  "Captain Marvel": "",
+  "Avengers: Endgame": "",
+  "Spider-Man: Far From Home": "",
+  "X-Men: Dark Phoenix": "",
+
+  // 2021
+  "WandaVision": "",
+  "The Falcon and the Winter Soldier": "",
+  "Loki": "",
+  "Black Widow": "",
+  "Shang-Chi and the Legend of the Ten Rings": "",
+  "Eternals": "",
+  "Hawkeye": "",
+  "Spider-Man: No Way Home": "",
+
+  // 2022
+  "Moon Knight": "",
+  "Doctor Strange in the Multiverse of Madness": "",
+  "Ms. Marvel": "",
+  "Thor: Love and Thunder": "",
+  "She-Hulk: Attorney at Law": "",
+  "Black Panther: Wakanda Forever": "",
+
+  // 2023
+  "Ant-Man and the Wasp: Quantumania": "",
+  "Guardians of the Galaxy Vol. 3": "",
+  "The Marvels": "",
+
+  // 2024
+  "Echo": "",
+  "Agatha All Along": "",
+  "Deadpool & Wolverine": "",
+
+  // 2025
+  "Daredevil: Born Again — Season 1": "",
+  "Captain America: Brave New World": "",
+  "Thunderbolts*": "",
+  "The Fantastic Four: First Steps": "",
+  "Ironheart": "",
+
+  // 2026
+  "Wonder Man": "",
+  "Daredevil: Born Again — Season 2": "",
+  "The Punisher: One Last Kill": "",
+  "VisionQuest": "",
+  "Spider-Man: Brand New Day": "",
+  "Avengers: Doomsday": ""
+
+};
 
 // =====================================
 // LOCAL STORAGE
@@ -406,148 +515,6 @@ let watched = JSON.parse(
   localStorage.getItem("marvelWatched") || "[]"
 );
 
-const posterCache = JSON.parse(
-  localStorage.getItem("marvelPosterCache") || "{}"
-);
-
-const FALLBACK =
-"https://placehold.co/170x250/191e29/ffffff?text=MARVEL";
-
-const posterRequests = {};
-
-// =====================================
-// POSTER SEARCH
-// =====================================
-
-function normalize(value) {
-  return value.toLowerCase()
-    .replace(/[^a-z0-9]/g,"");
-}
-
-function getPosterSearchTerms(movie) {
-  const [name,year,tags] = movie;
-
-  const isTV = tags.includes("MARVEL TV");
-
-  const aliases = {
-    "X2: X-Men United":"X2",
-    "The Avengers":"Marvel's The Avengers",
-    "The Incredible Hulk":"The Incredible Hulk film",
-    "Deadpool & Wolverine":"Deadpool & Wolverine",
-    "The Fantastic Four: First Steps":"The Fantastic Four First Steps"
-  };
-
-  return {
-    query: aliases[name] || name,
-    year,
-    type: isTV ? "tv" : "movie"
-  };
-}
-
-async function loadPoster(movie,img) {
-
-  const [name] = movie;
-
-  if (posterCache[name]) {
-    img.src = posterCache[name];
-    return;
-  }
-
-  if (posterRequests[name]) {
-    const result = await posterRequests[name];
-    if (result) img.src = result;
-    return;
-  }
-
-  posterRequests[name] = (async () => {
-
-    const search = getPosterSearchTerms(movie);
-
-    const query = `${search.query} ${search.year}`;
-
-    const params = new URLSearchParams({
-      action:"query",
-      generator:"search",
-      gsrsearch:query,
-      gsrlimit:"10",
-      prop:"pageimages",
-      piprop:"thumbnail",
-      pithumbsize:"500",
-      format:"json",
-      origin:"*"
-    });
-
-    try {
-
-      const response = await fetch(
-        "https://en.wikipedia.org/w/api.php?" + params
-      );
-
-      if (!response.ok) throw new Error("Network error");
-
-      const data = await response.json();
-
-      const pages = Object.values(
-        data.query?.pages || {}
-      );
-
-      const target = normalize(search.query);
-
-      const matching = pages
-        .filter(page => page.thumbnail?.source)
-        .map(page => {
-
-          const title = normalize(page.title);
-
-          let score = 0;
-
-          if (title === target) score += 100;
-          else if (title.includes(target)) score += 60;
-          else if (target.includes(title)) score += 30;
-
-          const yearMatch = page.title.match(/\b(19|20)\d{2}\b/);
-
-          if (yearMatch) {
-            score -= Math.abs(
-              Number(yearMatch[0]) - search.year
-            ) * 5;
-          }
-
-          return {
-            url:page.thumbnail.source,
-            score
-          };
-
-        })
-        .sort((a,b) => b.score-a.score);
-
-      if (!matching.length) return null;
-
-      const imageURL = matching[0].url;
-
-      posterCache[name] = imageURL;
-
-      localStorage.setItem(
-        "marvelPosterCache",
-        JSON.stringify(posterCache)
-      );
-
-      return imageURL;
-
-    } catch(error) {
-
-      console.error("Poster error:",name,error);
-      return null;
-
-    }
-
-  })();
-
-  const result = await posterRequests[name];
-
-  if (result) img.src = result;
-
-}
 
 // =====================================
 // PROGRESS
