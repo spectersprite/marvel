@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>Marvel Watchlist</title>
+
+<style>
+:root {
+  --bg:#090b10;
+  --panel:#12151d;
+  --panel2:#191e29;
+  --text:#f2f3f7;
+  --muted:#9299a8;
+  --red:#e62429;
+  --green:#4bc58a;
+  --border:rgba(255,255,255,.09);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+
+.container {
+  max-width:850px;
+  margin:auto;
+}
+
+.header {
+  background:linear-gradient(135deg,#251015,#11151f);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.logo {
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:4px;
+  color:var(--red);
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+.progress-section {
+  margin-top:25px;
+}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  font-size:12px;
+}
+
+.progress-info strong {
+  font-size:26px;
+}
+
+.progress-bar {
+  height:8px;
+  background:#303541;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:var(--green);
+  transition:width .3s;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.stat {
+  background:rgba(255,255,255,.04);
+  padding:14px;
+  border-radius:13px;
+}
+
+.stat h2 {
+  font-size:23px;
+}
+
+.stat p {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+input,select {
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:white;
+  padding:13px;
+  border-radius:12px;
+  outline:none;
+  flex:1;
+  min-width:140px;
+}
+
+select option {
+  background:var(--panel);
+}
+
+.list-title {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+  font-size:13px;
+}
+
+.list-title small {
+  color:var(--muted);
+}
+
+.movie {
+  display:flex;
+  gap:15px;
+  padding:13px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-bottom:10px;
+  transition:.2s;
+}
+
+.movie:hover {
+  border-color:rgba(230,36,41,.5);
+}
+
+.poster {
+  width:85px;
+  min-width:85px;
+  height:125px;
+  background:var(--panel2);
+  border-radius:9px;
+  object-fit:cover;
+}
+
+.movie-info {
+  flex:1;
+  min-width:0;
+}
+
+.meta {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:12px;
+}
+
+.movie-name {
+  font-size:15px;
+  font-weight:bold;
+  line-height:1.5;
+  margin-bottom:12px;
+}
+
+.tags {
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.tag {
+  background:#242a37;
+  color:#c1c8d6;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:9px;
+}
+
+.watched {
+  color:var(--green);
+}
+
+.check {
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:7px 11px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:10px;
+}
+
+.check.active {
+  color:var(--green);
+  border-color:var(--green);
+}
+
+.reset {
+  width:100%;
+  padding:13px;
+  margin-top:15px;
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.poster-status {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:8px;
+}
+
+@media(max-width:480px) {
+  body {padding:12px}
+  .poster {
+    width:75px;
+    min-width:75px;
+    height:112px;
+  }
+  .movie {gap:11px}
+  .movie-name {font-size:13px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+  <div class="logo">MARVEL</div>
+  <div class="subtitle">MOVIES & SERIES WATCHLIST</div>
+
+  <div class="progress-section">
+    <div class="progress-info">
+      <span>WATCHING PROGRESS</span>
+      <strong id="percent">0%</strong>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h2 id="watchedCount">0</h2>
+      <p>WATCHED</p>
+    </div>
+    <div class="stat">
+      <h2 id="remainingCount">72</h2>
+      <p>REMAINING</p>
+    </div>
+    <div class="stat">
+      <h2>72</h2>
+      <p>TOTAL</p>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <input id="search" type="text" placeholder="Search titles...">
+
+  <select id="filter">
+    <option value="all">ALL</option>
+    <option value="unwatched">UNWATCHED</option>
+    <option value="watched">WATCHED</option>
+    <option value="MCU">MCU</option>
+    <option value="X-MEN">X-MEN</option>
+    <option value="MARVEL TV">MARVEL TV</option>
+  </select>
+</div>
+
+<div class="list-title">
+  <strong>MARVEL RELEASE TIMELINE</strong>
+  <small id="shownCount">72 / 72</small>
+</div>
+
+<div id="movieList"></div>
+
+<button class="reset" id="resetButton">
+  RESET PROGRESS
+</button>
+
+<div class="poster-status" id="posterStatus">
+  POSTERS LOAD AUTOMATICALLY
+</div>
+
+</div>
+
+<script>
+
+// =====================================
+// MARVEL MOVIES DATABASE
+// =====================================
+
+const movies = [
+["X-Men",2000,["X-MEN"]],
+["X2: X-Men United",2003,["X-MEN"]],
+["X-Men: The Last Stand",2006,["X-MEN"]],
+["Iron Man",2008,["MCU"]],
+["The Incredible Hulk",2008,["MCU"]],
+["X-Men Origins: Wolverine",2009,["X-MEN"]],
+["Iron Man 2",2010,["MCU"]],
+["Thor",2011,["MCU"]],
+["Captain America: The First Avenger",2011,["MCU"]],
+["X-Men: First Class",2011,["X-MEN"]],
+["The Avengers",2012,["MCU"]],
+["Iron Man 3",2013,["MCU"]],
+["Thor: The Dark World",2013,["MCU"]],
+["The Wolverine",2013,["X-MEN"]],
+["X-Men: Days of Future Past",2014,["X-MEN"]],
+["Captain America: The Winter Soldier",2014,["MCU"]],
+["Guardians of the Galaxy",2014,["MCU"]],
+["Daredevil",2015,["MARVEL TV"]],
+["Jessica Jones",2015,["MARVEL TV"]],
+["Avengers: Age of Ultron",2015,["MCU"]],
+["Ant-Man",2015,["MCU"]],
+["Deadpool",2016,["X-MEN"]],
+["X-Men: Apocalypse",2016,["X-MEN"]],
+["Luke Cage",2016,["MARVEL TV"]],
+["Captain America: Civil War",2016,["MCU"]],
+["Doctor Strange",2016,["MCU"]],
+["Iron Fist",2017,["MARVEL TV"]],
+["The Defenders",2017,["MARVEL TV"]],
+["The Punisher",2017,["MARVEL TV"]],
+["Logan",2017,["X-MEN"]],
+["Guardians of the Galaxy Vol. 2",2017,["MCU"]],
+["Spider-Man: Homecoming",2017,["MCU"]],
+["Thor: Ragnarok",2017,["MCU"]],
+["Black Panther",2018,["MCU"]],
+["Avengers: Infinity War",2018,["MCU"]],
+["Ant-Man and the Wasp",2018,["MCU"]],
+["Deadpool 2",2018,["X-MEN"]],
+["Captain Marvel",2019,["MCU"]],
+["Avengers: Endgame",2019,["MCU"]],
+["Spider-Man: Far From Home",2019,["MCU"]],
+["X-Men: Dark Phoenix",2019,["X-MEN"]],
+["WandaVision",2021,["MCU","MARVEL TV"]],
+["The Falcon and the Winter Soldier",2021,["MCU","MARVEL TV"]],
+["Loki",2021,["MCU","MARVEL TV"]],
+["Black Widow",2021,["MCU"]],
+["Shang-Chi and the Legend of the Ten Rings",2021,["MCU"]],
+["Eternals",2021,["MCU"]],
+["Hawkeye",2021,["MCU","MARVEL TV"]],
+["Spider-Man: No Way Home",2021,["MCU"]],
+["Moon Knight",2022,["MCU","MARVEL TV"]],
+["Doctor Strange in the Multiverse of Madness",2022,["MCU"]],
+["Ms. Marvel",2022,["MCU","MARVEL TV"]],
+["Thor: Love and Thunder",2022,["MCU"]],
+["She-Hulk: Attorney at Law",2022,["MCU","MARVEL TV"]],
+["Black Panther: Wakanda Forever",2022,["MCU"]],
+["Ant-Man and the Wasp: Quantumania",2023,["MCU"]],
+["Guardians of the Galaxy Vol. 3",2023,["MCU"]],
+["The Marvels",2023,["MCU"]],
+["Echo",2024,["MCU","MARVEL TV"]],
+["Agatha All Along",2024,["MCU","MARVEL TV"]],
+["Deadpool & Wolverine",2024,["X-MEN"]],
+["Daredevil: Born Again — Season 1",2025,["MCU","MARVEL TV"]],
+["Captain America: Brave New World",2025,["MCU"]],
+["Thunderbolts*",2025,["MCU"]],
+["The Fantastic Four: First Steps",2025,["MCU"]],
+["Ironheart",2025,["MCU","MARVEL TV"]],
+["Wonder Man",2026,["MCU","MARVEL TV"]],
+["Daredevil: Born Again — Season 2",2026,["MCU","MARVEL TV"]],
+["The Punisher: One Last Kill",2026,["MCU","MARVEL TV"]],
+["VisionQuest",2026,["MCU","MARVEL TV"]],
+["Spider-Man: Brand New Day",2026,["MCU"]],
+["Avengers: Doomsday",2026,["MCU"]]
+];
+
+// =====================================
+// LOCAL STORAGE
+// =====================================
+
+let watched = JSON.parse(
+  localStorage.getItem("marvelWatched") || "[]"
+);
+
+const posterCache = JSON.parse(
+  localStorage.getItem("marvelPosterCache") || "{}"
+);
+
+const FALLBACK =
+"https://placehold.co/170x250/191e29/ffffff?text=MARVEL";
+
+const posterRequests = {};
+
+// =====================================
+// POSTER SEARCH
+// =====================================
+
+function normalize(value) {
+  return value.toLowerCase()
+    .replace(/[^a-z0-9]/g,"");
+}
+
+function getPosterSearchTerms(movie) {
+  const [name,year,tags] = movie;
+
+  const isTV = tags.includes("MARVEL TV");
+
+  const aliases = {
+    "X2: X-Men United":"X2",
+    "The Avengers":"Marvel's The Avengers",
+    "The Incredible Hulk":"The Incredible Hulk film",
+    "Deadpool & Wolverine":"Deadpool & Wolverine",
+    "The Fantastic Four: First Steps":"The Fantastic Four First Steps"
+  };
+
+  return {
+    query: aliases[name] || name,
+    year,
+    type: isTV ? "tv" : "movie"
+  };
+}
+
+async function loadPoster(movie,img) {
+
+  const [name] = movie;
+
+  if (posterCache[name]) {
+    img.src = posterCache[name];
+    return;
+  }
+
+  if (posterRequests[name]) {
+    const result = await posterRequests[name];
+    if (result) img.src = result;
+    return;
+  }
+
+  posterRequests[name] = (async () => {
+
+    const search = getPosterSearchTerms(movie);
+
+    const query = `${search.query} ${search.year}`;
+
+    const params = new URLSearchParams({
+      action:"query",
+      generator:"search",
+      gsrsearch:query,
+      gsrlimit:"10",
+      prop:"pageimages",
+      piprop:"thumbnail",
+      pithumbsize:"500",
+      format:"json",
+      origin:"*"
+    });
+
+    try {
+
+      const response = await fetch(
+        "https://en.wikipedia.org/w/api.php?" + params
+      );
+
+      if (!response.ok) throw new Error("Network error");
+
+      const data = await response.json();
+
+      const pages = Object.values(
+        data.query?.pages || {}
+      );
+
+      const target = normalize(search.query);
+
+      const matching = pages
+        .filter(page => page.thumbnail?.source)
+        .map(page => {
+
+          const title = normalize(page.title);
+
+          let score = 0;
+
+          if (title === target) score += 100;
+          else if (title.includes(target)) score += 60;
+          else if (target.includes(title)) score += 30;
+
+          const yearMatch = page.title.match(/\b(19|20)\d{2}\b/);
+
+          if (yearMatch) {
+            score -= Math.abs(
+              Number(yearMatch[0]) - search.year
+            ) * 5;
+          }
+
+          return {
+            url:page.thumbnail.source,
+            score
+          };
+
+        })
+        .sort((a,b) => b.score-a.score);
+
+      if (!matching.length) return null;
+
+      const imageURL = matching[0].url;
+
+      posterCache[name] = imageURL;
+
+      localStorage.setItem(
+        "marvelPosterCache",
+        JSON.stringify(posterCache)
+      );
+
+      return imageURL;
+
+    } catch(error) {
+
+      console.error("Poster error:",name,error);
+      return null;
+
+    }
+
+  })();
+
+  const result = await posterRequests[name];
+
+  if (result) img.src = result;
+
+}
+
+// =====================================
+// PROGRESS
+// =====================================
+
+function updateProgress() {
+
+  const count = watched.length;
+
+  const percent = Math.round(
+    count / movies.length * 100
+  );
+
+  document.getElementById("watchedCount").textContent = count;
+
+  document.getElementById("remainingCount").textContent =
+    movies.length-count;
+
+  document.getElementById("percent").textContent =
+    percent+"%";
+
+  document.getElementById("progress").style.width =
+    percent+"%";
+
+  localStorage.setItem(
+    "marvelWatched",
+    JSON.stringify(watched)
+  );
+}
+
+// =====================================
+// RENDER
+// =====================================
+
+function render() {
+
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const filter = document
+    .getElementById("filter")
+    .value;
+
+  const list = document.getElementById("movieList");
+
+  list.innerHTML = "";
+
+  let shown = 0;
+
+  movies.forEach((movie,index) => {
+
+    const [name,year,tags] = movie;
+
+    const isWatched = watched.includes(index);
+
+    if (!name.toLowerCase().includes(search)) return;
+
+    if (filter === "watched" && !isWatched) return;
+
+    if (filter === "unwatched" && isWatched) return;
+
+    if (
+      !["all","watched","unwatched"].includes(filter) &&
+      !tags.includes(filter)
+    ) return;
+
+    shown++;
+
+    const card = document.createElement("div");
+    card.className = "movie";
+
+    const poster = document.createElement("img");
+
+    poster.className = "poster";
+    poster.loading = "lazy";
+    poster.alt = name + " poster";
+    poster.src = FALLBACK;
+
+    poster.onerror = () => {
+      poster.onerror = null;
+      poster.src = FALLBACK;
+    };
+
+    loadPoster(movie,poster);
+
+    const info = document.createElement("div");
+    info.className = "movie-info";
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+
+    const number = String(index+1).padStart(2,"0");
+
+    const left = document.createElement("span");
+    left.textContent = number+" · "+year;
+
+    const right = document.createElement("span");
+    right.textContent = isWatched ? "WATCHED" : "";
+    right.className = isWatched ? "watched" : "";
+
+    meta.append(left,right);
+
+    const title = document.createElement("div");
+    title.className = "movie-name";
+    title.textContent = name;
+
+    const tagContainer = document.createElement("div");
+    tagContainer.className = "tags";
+
+    tags.forEach(tag => {
+
+      const badge = document.createElement("span");
+
+      badge.className = "tag";
+      badge.textContent = tag;
+
+      tagContainer.appendChild(badge);
+
+    });
+
+    const button = document.createElement("button");
+
+    button.className =
+      "check" + (isWatched ? " active" : "");
+
+    button.textContent = isWatched
+      ? "✓ WATCHED"
+      : "○ MARK WATCHED";
+
+    button.onclick = () => {
+
+      if (watched.includes(index)) {
+
+        watched = watched.filter(x => x !== index);
+
+      } else {
+
+        watched.push(index);
+
+      }
+
+      updateProgress();
+      render();
+
+    };
+
+    info.append(meta,title,tagContainer,button);
+
+    card.append(poster,info);
+
+    list.appendChild(card);
+
+  });
+
+  document.getElementById("shownCount").textContent =
+    shown+" / "+movies.length;
+
+}
+
+// =====================================
+// EVENTS
+// =====================================
+
+document.getElementById("search")
+  .addEventListener("input",render);
+
+document.getElementById("filter")
+  .addEventListener("change",render);
+
+document.getElementById("resetButton")
+  .addEventListener("click",() => {
+
+    if (!confirm("Reset all watched progress?")) return;
+
+    watched = [];
+
+    updateProgress();
+    render();
+
+  });
+
+// =====================================
+// INITIALIZE
+// =====================================
+
+updateProgress();
+render();
+
+</script>
+</body>
+</html>
