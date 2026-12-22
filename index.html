@@ -18,237 +18,44 @@
   --green:#4bc58a;
   --border:rgba(255,255,255,.09);
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  padding:20px;
-}
-
-.container {
-  max-width:850px;
-  margin:auto;
-}
-
-.header {
-  background:linear-gradient(135deg,#251015,#11151f);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:25px;
-  margin-bottom:20px;
-}
-
-.logo {
-  font-size:36px;
-  font-weight:900;
-  letter-spacing:4px;
-  color:var(--red);
-}
-
-.subtitle {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:5px;
-}
-
-.progress-section {
-  margin-top:25px;
-}
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:10px;
-  font-size:12px;
-}
-
-.progress-info strong {
-  font-size:26px;
-}
-
-.progress-bar {
-  height:8px;
-  background:#303541;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  width:0%;
-  height:100%;
-  background:var(--green);
-  transition:width .3s;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:20px;
-}
-
-.stat {
-  background:rgba(255,255,255,.04);
-  padding:14px;
-  border-radius:13px;
-}
-
-.stat h2 {
-  font-size:23px;
-}
-
-.stat p {
-  color:var(--muted);
-  font-size:10px;
-  margin-top:5px;
-}
-
-.controls {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:20px;
-}
-
-input,select {
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:white;
-  padding:13px;
-  border-radius:12px;
-  outline:none;
-  flex:1;
-  min-width:140px;
-}
-
-select option {
-  background:var(--panel);
-}
-
-.list-title {
-  display:flex;
-  justify-content:space-between;
-  margin-bottom:15px;
-  font-size:13px;
-}
-
-.list-title small {
-  color:var(--muted);
-}
-
-.movie {
-  display:flex;
-  gap:15px;
-  padding:13px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  margin-bottom:10px;
-  transition:.2s;
-}
-
-.movie:hover {
-  border-color:rgba(230,36,41,.5);
-}
-
-.poster {
-  width:85px;
-  min-width:85px;
-  height:125px;
-  background:var(--panel2);
-  border-radius:9px;
-  object-fit:cover;
-}
-
-.movie-info {
-  flex:1;
-  min-width:0;
-}
-
-.meta {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:12px;
-}
-
-.movie-name {
-  font-size:15px;
-  font-weight:bold;
-  line-height:1.5;
-  margin-bottom:12px;
-}
-
-.tags {
-  display:flex;
-  gap:5px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
-}
-
-.tag {
-  background:#242a37;
-  color:#c1c8d6;
-  padding:4px 8px;
-  border-radius:20px;
-  font-size:9px;
-}
-
-.watched {
-  color:var(--green);
-}
-
-.check {
-  background:transparent;
-  color:var(--muted);
-  border:1px solid var(--border);
-  padding:7px 11px;
-  border-radius:20px;
-  cursor:pointer;
-  font-size:10px;
-}
-
-.check.active {
-  color:var(--green);
-  border-color:var(--green);
-}
-
-.reset {
-  width:100%;
-  padding:13px;
-  margin-top:15px;
-  background:transparent;
-  color:var(--muted);
-  border:1px solid var(--border);
-  border-radius:12px;
-  cursor:pointer;
-}
-
-.poster-status {
-  color:var(--muted);
-  font-size:10px;
-  margin-top:8px;
-}
-
-@media(max-width:480px) {
-  body {padding:12px}
-  .poster {
-    width:75px;
-    min-width:75px;
-    height:112px;
-  }
-  .movie {gap:11px}
-  .movie-name {font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:20px}
+.container{max-width:850px;margin:auto}
+.header{background:linear-gradient(135deg,#251015,#11151f);border:1px solid var(--border);border-radius:22px;padding:25px;margin-bottom:20px}
+.logo{font-size:36px;font-weight:900;letter-spacing:4px;color:var(--red)}
+.subtitle{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}
+.progress-section{margin-top:25px}
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px}
+.progress-info strong{font-size:26px}
+.progress-bar{height:8px;background:#303541;border-radius:20px;overflow:hidden}
+.progress-fill{width:0%;height:100%;background:var(--green);transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stat{background:rgba(255,255,255,.04);padding:14px;border-radius:13px}
+.stat h2{font-size:23px}
+.stat p{color:var(--muted);font-size:10px;margin-top:5px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+input,select{background:var(--panel);border:1px solid var(--border);color:white;padding:13px;border-radius:12px;outline:none;flex:1;min-width:140px}
+select option{background:var(--panel)}
+.list-title{display:flex;justify-content:space-between;margin-bottom:15px;font-size:13px}
+.list-title small{color:var(--muted)}
+.movie{display:flex;gap:15px;padding:13px;background:var(--panel);border:1px solid var(--border);border-radius:16px;margin-bottom:10px;transition:.2s}
+.movie:hover{border-color:rgba(230,36,41,.5)}
+.poster{width:85px;min-width:85px;height:125px;background:var(--panel2);border-radius:9px;object-fit:cover}
+.movie-info{flex:1;min-width:0}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:12px}
+.movie-name{font-size:15px;font-weight:bold;line-height:1.5;margin-bottom:12px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.tag{background:#242a37;color:#c1c8d6;padding:4px 8px;border-radius:20px;font-size:9px}
+.watched{color:var(--green)}
+.check{background:transparent;color:var(--muted);border:1px solid var(--border);padding:7px 11px;border-radius:20px;cursor:pointer;font-size:10px}
+.check.active{color:var(--green);border-color:var(--green)}
+.reset{width:100%;padding:13px;margin-top:15px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.footer{text-align:center;color:var(--muted);font-size:10px;margin-top:20px}
+@media(max-width:480px){
+body{padding:12px}
+.poster{width:75px;min-width:75px;height:112px}
+.movie{gap:11px}
+.movie-name{font-size:13px}
 }
 </style>
 </head>
@@ -257,70 +64,55 @@ select option {
 <div class="container">
 
 <header class="header">
-  <div class="logo">MARVEL</div>
-  <div class="subtitle">MOVIES & SERIES WATCHLIST</div>
+<div class="logo">MARVEL</div>
+<div class="subtitle">MOVIES & SERIES WATCHLIST</div>
 
-  <div class="progress-section">
-    <div class="progress-info">
-      <span>WATCHING PROGRESS</span>
-      <strong id="percent">0%</strong>
-    </div>
+<div class="progress-section">
+<div class="progress-info">
+<span>WATCHING PROGRESS</span>
+<strong id="percent">0%</strong>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" id="progress"></div>
+</div>
+</div>
 
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress"></div>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat">
-      <h2 id="watchedCount">0</h2>
-      <p>WATCHED</p>
-    </div>
-    <div class="stat">
-      <h2 id="remainingCount">72</h2>
-      <p>REMAINING</p>
-    </div>
-    <div class="stat">
-      <h2>72</h2>
-      <p>TOTAL</p>
-    </div>
-  </div>
+<div class="stats">
+<div class="stat"><h2 id="watchedCount">0</h2><p>WATCHED</p></div>
+<div class="stat"><h2 id="remainingCount">72</h2><p>REMAINING</p></div>
+<div class="stat"><h2>72</h2><p>TOTAL</p></div>
+</div>
 </header>
 
 <div class="controls">
-  <input id="search" type="text" placeholder="Search titles...">
-
-  <select id="filter">
-    <option value="all">ALL</option>
-    <option value="unwatched">UNWATCHED</option>
-    <option value="watched">WATCHED</option>
-    <option value="MCU">MCU</option>
-    <option value="X-MEN">X-MEN</option>
-    <option value="MARVEL TV">MARVEL TV</option>
-  </select>
+<input id="search" type="text" placeholder="Search titles...">
+<select id="filter">
+<option value="all">ALL</option>
+<option value="unwatched">UNWATCHED</option>
+<option value="watched">WATCHED</option>
+<option value="MCU">MCU</option>
+<option value="X-MEN">X-MEN</option>
+<option value="MARVEL TV">MARVEL TV</option>
+</select>
 </div>
 
 <div class="list-title">
-  <strong>MARVEL RELEASE TIMELINE</strong>
-  <small id="shownCount">72 / 72</small>
+<strong>MARVEL RELEASE TIMELINE</strong>
+<small id="shownCount">72 / 72</small>
 </div>
 
 <div id="movieList"></div>
 
-<button class="reset" id="resetButton">
-  RESET PROGRESS
-</button>
+<button class="reset" id="resetButton">RESET PROGRESS</button>
 
-<div class="poster-status" id="posterStatus">
-  POSTERS LOAD AUTOMATICALLY
-</div>
+<div class="footer">MARVEL WATCHLIST · PERSONAL COLLECTION</div>
 
 </div>
 
 <script>
 
 // =====================================
-// MARVEL MOVIES DATABASE
+// 1. MOVIES DATABASE
 // =====================================
 
 const movies = [
@@ -397,308 +189,226 @@ const movies = [
 ["Spider-Man: Brand New Day",2026,["MCU"]],
 ["Avengers: Doomsday",2026,["MCU"]]
 ];
+
 // =====================================
-// POSTERS
+// 2. POSTER LINKS
+// فقط لینک تصاویر را وارد کن
 // =====================================
 
 const posters = {
-
-  // 2000 - 2006
-  "X-Men": "",
-  "X2: X-Men United": "",
-  "X-Men: The Last Stand": "",
-
-  // 2008 - 2010
-  "Iron Man": "",
-  "The Incredible Hulk": "",
-  "X-Men Origins: Wolverine": "",
-  "Iron Man 2": "",
-
-  // 2011 - 2013
-  "Thor": "",
-  "Captain America: The First Avenger": "",
-  "X-Men: First Class": "",
-  "The Avengers": "",
-  "Iron Man 3": "",
-  "Thor: The Dark World": "",
-  "The Wolverine": "",
-
-  // 2014
-  "X-Men: Days of Future Past": "",
-  "Captain America: The Winter Soldier": "",
-  "Guardians of the Galaxy": "",
-
-  // 2015
-  "Daredevil": "",
-  "Jessica Jones": "",
-  "Avengers: Age of Ultron": "",
-  "Ant-Man": "",
-
-  // 2016
-  "Deadpool": "",
-  "X-Men: Apocalypse": "",
-  "Luke Cage": "",
-  "Captain America: Civil War": "",
-  "Doctor Strange": "",
-
-  // 2017
-  "Iron Fist": "",
-  "The Defenders": "",
-  "The Punisher": "",
-  "Logan": "",
-  "Guardians of the Galaxy Vol. 2": "",
-  "Spider-Man: Homecoming": "",
-  "Thor: Ragnarok": "",
-
-  // 2018
-  "Black Panther": "",
-  "Avengers: Infinity War": "",
-  "Ant-Man and the Wasp": "",
-  "Deadpool 2": "",
-
-  // 2019
-  "Captain Marvel": "",
-  "Avengers: Endgame": "",
-  "Spider-Man: Far From Home": "",
-  "X-Men: Dark Phoenix": "",
-
-  // 2021
-  "WandaVision": "",
-  "The Falcon and the Winter Soldier": "",
-  "Loki": "",
-  "Black Widow": "",
-  "Shang-Chi and the Legend of the Ten Rings": "",
-  "Eternals": "",
-  "Hawkeye": "",
-  "Spider-Man: No Way Home": "",
-
-  // 2022
-  "Moon Knight": "",
-  "Doctor Strange in the Multiverse of Madness": "",
-  "Ms. Marvel": "",
-  "Thor: Love and Thunder": "",
-  "She-Hulk: Attorney at Law": "",
-  "Black Panther: Wakanda Forever": "",
-
-  // 2023
-  "Ant-Man and the Wasp: Quantumania": "",
-  "Guardians of the Galaxy Vol. 3": "",
-  "The Marvels": "",
-
-  // 2024
-  "Echo": "",
-  "Agatha All Along": "",
-  "Deadpool & Wolverine": "",
-
-  // 2025
-  "Daredevil: Born Again — Season 1": "",
-  "Captain America: Brave New World": "",
-  "Thunderbolts*": "",
-  "The Fantastic Four: First Steps": "",
-  "Ironheart": "",
-
-  // 2026
-  "Wonder Man": "",
-  "Daredevil: Born Again — Season 2": "",
-  "The Punisher: One Last Kill": "",
-  "VisionQuest": "",
-  "Spider-Man: Brand New Day": "",
-  "Avengers: Doomsday": ""
-
+"X-Men":"https://upload.wikimedia.org/wikipedia/en/8/81/X-MenfilmPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"X2: X-Men United":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3e/X2_poster.jpg/250px-X2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"X-Men: The Last Stand":"https://thumb.wikimedia.org/wikipedia/en/thumb/1/13/X-Men_The_Last_Stand_2006_theatrical_poster.jpg/250px-X-Men_The_Last_Stand_2006_theatrical_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Iron Man":"https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/Iron_Man_%282008_film%29_poster.jpg/250px-Iron_Man_%282008_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Incredible Hulk":"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/The_Incredible_Hulk_%28film%29_poster.jpg/250px-The_Incredible_Hulk_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"X-Men Origins: Wolverine":"https://upload.wikimedia.org/wikipedia/en/0/08/X-Men_Origins_Wolverine_theatrical_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Iron Man 2":"https://thumb.wikimedia.org/wikipedia/en/thumb/e/ed/Iron_Man_2_poster.jpg/250px-Iron_Man_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Thor":"https://thumb.wikimedia.org/wikipedia/en/thumb/9/95/Thor_%28film%29_poster.jpg/250px-Thor_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Captain America: The First Avenger":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Captain_America_The_First_Avenger_poster.jpg/250px-Captain_America_The_First_Avenger_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"X-Men: First Class":"https://thumb.wikimedia.org/wikipedia/en/thumb/5/55/X-MenFirstClassMoviePoster.jpg/250px-X-MenFirstClassMoviePoster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Avengers":"https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/The_Avengers_%282012_film%29_poster.jpg/250px-The_Avengers_%282012_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Iron Man 3":"https://thumb.wikimedia.org/wikipedia/en/thumb/1/19/Iron_Man_3_poster.jpg/250px-Iron_Man_3_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Thor: The Dark World":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7f/Thor_The_Dark_World_poster.jpg/250px-Thor_The_Dark_World_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Wolverine":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/The_Wolverine_posterUS.jpg/250px-The_Wolverine_posterUS.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"X-Men: Days of Future Past":"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/X-Men_Days_of_Future_Past_poster.jpg/250px-X-Men_Days_of_Future_Past_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Captain America: The Winter Soldier":"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Captain_America_The_Winter_Soldier_poster.jpg/250px-Captain_America_The_Winter_Soldier_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Guardians of the Galaxy":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/33/Guardians_of_the_Galaxy_%28film%29_poster.jpg/250px-Guardians_of_the_Galaxy_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Daredevil":"https://upload.wikimedia.org/wikipedia/en/1/1b/Daredevil_season_1_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Jessica Jones":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3e/Jessica_Jones_season_3_poster.jpg/250px-Jessica_Jones_season_3_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Avengers: Age of Ultron":"https://thumb.wikimedia.org/wikipedia/en/thumb/f/ff/Avengers_Age_of_Ultron_poster.jpg/250px-Avengers_Age_of_Ultron_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Ant-Man":"https://thumb.wikimedia.org/wikipedia/en/thumb/1/12/Ant-Man_%28film%29_poster.jpg/250px-Ant-Man_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Deadpool":"https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/Deadpool_%282016_poster%29.png/250px-Deadpool_%282016_poster%29.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"X-Men: Apocalypse":"https://thumb.wikimedia.org/wikipedia/en/thumb/0/04/X-Men_-_Apocalypse.jpg/250px-X-Men_-_Apocalypse.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Luke Cage":"https://upload.wikimedia.org/wikipedia/en/3/37/Luke_Cage_season_1_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Captain America: Civil War":"https://thumb.wikimedia.org/wikipedia/en/thumb/5/53/Captain_America_Civil_War_poster.jpg/250px-Captain_America_Civil_War_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Doctor Strange":"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a1/Doctor_Strange_%282016_film%29_poster.jpg/250px-Doctor_Strange_%282016_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Iron Fist":"https://thumb.wikimedia.org/wikipedia/en/thumb/e/ef/Iron_Fist_season_1_poster.jpg/250px-Iron_Fist_season_1_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Defenders":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/72/The_Defenders_%28miniseries%29_logo.jpg/250px-The_Defenders_%28miniseries%29_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Punisher":"https://thumb.wikimedia.org/wikipedia/en/thumb/1/17/The_Punisher_season_2_poster.jpg/250px-The_Punisher_season_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Logan":"https://upload.wikimedia.org/wikipedia/en/3/37/Logan_2017_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Guardians of the Galaxy Vol. 2":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Guardians_of_the_Galaxy_Vol._2_poster.jpg/250px-Guardians_of_the_Galaxy_Vol._2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Spider-Man: Homecoming":"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Spider-Man_Homecoming_poster.jpg/250px-Spider-Man_Homecoming_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Thor: Ragnarok":"https://upload.wikimedia.org/wikipedia/en/7/7d/Thor_Ragnarok_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Black Panther":"https://upload.wikimedia.org/wikipedia/en/d/d6/Black_Panther_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Avengers: Infinity War":"https://upload.wikimedia.org/wikipedia/en/4/4d/Avengers_Infinity_War_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Ant-Man and the Wasp":"https://upload.wikimedia.org/wikipedia/en/2/2c/Ant-Man_and_the_Wasp_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Deadpool 2":"https://upload.wikimedia.org/wikipedia/en/c/cf/Deadpool_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Captain Marvel":"https://upload.wikimedia.org/wikipedia/en/4/4e/Captain_Marvel_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Avengers: Endgame":"https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Spider-Man: Far From Home":"https://upload.wikimedia.org/wikipedia/en/b/bd/Spider-Man_Far_From_Home_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"X-Men: Dark Phoenix":"https://upload.wikimedia.org/wikipedia/en/9/9e/Dark_Phoenix_%28film%29.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"WandaVision":"https://thumb.wikimedia.org/wikipedia/en/thumb/2/20/WandaVision_logo.png/250px-WandaVision_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Falcon and the Winter Soldier":"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/The_Falcon_and_the_Winter_Soldier_logo.png/250px-The_Falcon_and_the_Winter_Soldier_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Loki":"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/Loki_season_1_poster.jpeg/250px-Loki_season_1_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Black Widow":"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/Black_Widow_%282021_film%29_poster.jpg/250px-Black_Widow_%282021_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Shang-Chi and the Legend of the Ten Rings":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg/250px-Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Eternals":"https://upload.wikimedia.org/wikipedia/en/9/9b/Eternals_%28film%29_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Hawkeye":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Hawkeye_%28miniseries%29_logo.png/250px-Hawkeye_%28miniseries%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Spider-Man: No Way Home":"https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Spider-Man_No_Way_Home_poster.jpg/250px-Spider-Man_No_Way_Home_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Moon Knight":"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/Moon_Knight_%28miniseries%29_logo.jpg/250px-Moon_Knight_%28miniseries%29_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Doctor Strange in the Multiverse of Madness":"https://thumb.wikimedia.org/wikipedia/en/thumb/1/17/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpg/250px-Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Ms. Marvel":"https://thumb.wikimedia.org/wikipedia/en/thumb/a/ac/Ms._Marvel_%28miniseries%29_logo.jpg/250px-Ms._Marvel_%28miniseries%29_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Thor: Love and Thunder":"https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/Thor_Love_and_Thunder_poster.jpeg/250px-Thor_Love_and_Thunder_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"She-Hulk: Attorney at Law":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/She-Hulk_Attorney_at_Law_logo.jpg/250px-She-Hulk_Attorney_at_Law_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Black Panther: Wakanda Forever":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Black_Panther_Wakanda_Forever_poster.jpg/250px-Black_Panther_Wakanda_Forever_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Ant-Man and the Wasp: Quantumania":"https://thumb.wikimedia.org/wikipedia/en/thumb/3/30/Ant-Man_and_the_Wasp_Quantumania_poster.jpg/250px-Ant-Man_and_the_Wasp_Quantumania_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Guardians of the Galaxy Vol. 3":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Guardians_of_the_Galaxy_Vol._3_poster.jpg/250px-Guardians_of_the_Galaxy_Vol._3_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Marvels":"https://upload.wikimedia.org/wikipedia/en/7/7a/The_Marvels_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+"Echo":"https://thumb.wikimedia.org/wikipedia/en/thumb/9/99/Echo_%28miniseries%29_logo.jpg/250px-Echo_%28miniseries%29_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Agatha All Along":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/70/Agatha_All_Along_logo.jpg/250px-Agatha_All_Along_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Deadpool & Wolverine":"https://thumb.wikimedia.org/wikipedia/en/thumb/4/4c/Deadpool_%26_Wolverine_poster.jpg/250px-Deadpool_%26_Wolverine_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Daredevil: Born Again — Season 1":"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7d/Daredevil_Born_Again_season_1_poster.jpg/250px-Daredevil_Born_Again_season_1_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Captain America: Brave New World":"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Captain_America_Brave_New_World_poster.jpg/250px-Captain_America_Brave_New_World_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Thunderbolts*":"https://thumb.wikimedia.org/wikipedia/en/thumb/9/90/Thunderbolts%2A_poster.jpg/250px-Thunderbolts%2A_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Fantastic Four: First Steps":"https://thumb.wikimedia.org/wikipedia/en/thumb/1/13/The_Fantastic_Four_First_Steps_poster.jpg/250px-The_Fantastic_Four_First_Steps_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Ironheart":"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/Ironheart_%28miniseries%29_logo.png/250px-Ironheart_%28miniseries%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Wonder Man":"",
+"Daredevil: Born Again — Season 2":"https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/Daredevil_Born_Again_season_2_poster.jpeg/250px-Daredevil_Born_Again_season_2_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"The Punisher: One Last Kill":"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a0/The_Punisher_One_Last_Kill_poster.jpg/250px-The_Punisher_One_Last_Kill_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"VisionQuest":"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d5/VisionQuest_logo.jpg/250px-VisionQuest_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Spider-Man: Brand New Day":"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Spider-Man_Brand_New_Day_poster.jpg/250px-Spider-Man_Brand_New_Day_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Avengers: Doomsday":"https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
 };
 
 // =====================================
-// LOCAL STORAGE
+// 3. LOCAL STORAGE
 // =====================================
 
 let watched = JSON.parse(
-  localStorage.getItem("marvelWatched") || "[]"
+localStorage.getItem("marvelWatched") || "[]"
 );
 
+const FALLBACK =
+"https://placehold.co/170x250/191e29/ffffff?text=MARVEL";
 
 // =====================================
-// PROGRESS
+// 4. PROGRESS
 // =====================================
 
-function updateProgress() {
+function updateProgress(){
 
-  const count = watched.length;
+const count = watched.length;
+const percent = Math.round(count / movies.length * 100);
 
-  const percent = Math.round(
-    count / movies.length * 100
-  );
+document.getElementById("watchedCount").textContent=count;
+document.getElementById("remainingCount").textContent=movies.length-count;
+document.getElementById("percent").textContent=percent+"%";
+document.getElementById("progress").style.width=percent+"%";
 
-  document.getElementById("watchedCount").textContent = count;
-
-  document.getElementById("remainingCount").textContent =
-    movies.length-count;
-
-  document.getElementById("percent").textContent =
-    percent+"%";
-
-  document.getElementById("progress").style.width =
-    percent+"%";
-
-  localStorage.setItem(
-    "marvelWatched",
-    JSON.stringify(watched)
-  );
-}
-
-// =====================================
-// RENDER
-// =====================================
-
-function render() {
-
-  const search = document
-    .getElementById("search")
-    .value.toLowerCase();
-
-  const filter = document
-    .getElementById("filter")
-    .value;
-
-  const list = document.getElementById("movieList");
-
-  list.innerHTML = "";
-
-  let shown = 0;
-
-  movies.forEach((movie,index) => {
-
-    const [name,year,tags] = movie;
-
-    const isWatched = watched.includes(index);
-
-    if (!name.toLowerCase().includes(search)) return;
-
-    if (filter === "watched" && !isWatched) return;
-
-    if (filter === "unwatched" && isWatched) return;
-
-    if (
-      !["all","watched","unwatched"].includes(filter) &&
-      !tags.includes(filter)
-    ) return;
-
-    shown++;
-
-    const card = document.createElement("div");
-    card.className = "movie";
-
-    const poster = document.createElement("img");
-
-    poster.className = "poster";
-    poster.loading = "lazy";
-    poster.alt = name + " poster";
-    poster.src = FALLBACK;
-
-    poster.onerror = () => {
-      poster.onerror = null;
-      poster.src = FALLBACK;
-    };
-
-    loadPoster(movie,poster);
-
-    const info = document.createElement("div");
-    info.className = "movie-info";
-
-    const meta = document.createElement("div");
-    meta.className = "meta";
-
-    const number = String(index+1).padStart(2,"0");
-
-    const left = document.createElement("span");
-    left.textContent = number+" · "+year;
-
-    const right = document.createElement("span");
-    right.textContent = isWatched ? "WATCHED" : "";
-    right.className = isWatched ? "watched" : "";
-
-    meta.append(left,right);
-
-    const title = document.createElement("div");
-    title.className = "movie-name";
-    title.textContent = name;
-
-    const tagContainer = document.createElement("div");
-    tagContainer.className = "tags";
-
-    tags.forEach(tag => {
-
-      const badge = document.createElement("span");
-
-      badge.className = "tag";
-      badge.textContent = tag;
-
-      tagContainer.appendChild(badge);
-
-    });
-
-    const button = document.createElement("button");
-
-    button.className =
-      "check" + (isWatched ? " active" : "");
-
-    button.textContent = isWatched
-      ? "✓ WATCHED"
-      : "○ MARK WATCHED";
-
-    button.onclick = () => {
-
-      if (watched.includes(index)) {
-
-        watched = watched.filter(x => x !== index);
-
-      } else {
-
-        watched.push(index);
-
-      }
-
-      updateProgress();
-      render();
-
-    };
-
-    info.append(meta,title,tagContainer,button);
-
-    card.append(poster,info);
-
-    list.appendChild(card);
-
-  });
-
-  document.getElementById("shownCount").textContent =
-    shown+" / "+movies.length;
+localStorage.setItem("marvelWatched",JSON.stringify(watched));
 
 }
 
 // =====================================
-// EVENTS
+// 5. RENDER
 // =====================================
 
-document.getElementById("search")
-  .addEventListener("input",render);
+function render(){
 
-document.getElementById("filter")
-  .addEventListener("change",render);
+const search=document.getElementById("search").value.toLowerCase();
+const filter=document.getElementById("filter").value;
+const list=document.getElementById("movieList");
 
-document.getElementById("resetButton")
-  .addEventListener("click",() => {
+list.innerHTML="";
 
-    if (!confirm("Reset all watched progress?")) return;
+let shown=0;
 
-    watched = [];
+movies.forEach((movie,index)=>{
 
-    updateProgress();
-    render();
+const [name,year,tags]=movie;
+const isWatched=watched.includes(index);
 
-  });
+if(!name.toLowerCase().includes(search))return;
+if(filter==="watched"&&!isWatched)return;
+if(filter==="unwatched"&&isWatched)return;
+
+if(!["all","watched","unwatched"].includes(filter)&&!tags.includes(filter))return;
+
+shown++;
+
+const card=document.createElement("div");
+card.className="movie";
+
+const poster=document.createElement("img");
+poster.className="poster";
+poster.loading="lazy";
+poster.alt=name+" poster";
+poster.src=posters[name] || FALLBACK;
+
+poster.onerror=()=>{
+poster.onerror=null;
+poster.src=FALLBACK;
+};
+
+const info=document.createElement("div");
+info.className="movie-info";
+
+const meta=document.createElement("div");
+meta.className="meta";
+
+const left=document.createElement("span");
+left.textContent=String(index+1).padStart(2,"0")+" · "+year;
+
+const right=document.createElement("span");
+right.textContent=isWatched?"WATCHED":"";
+right.className=isWatched?"watched":"";
+
+meta.append(left,right);
+
+const title=document.createElement("div");
+title.className="movie-name";
+title.textContent=name;
+
+const tagContainer=document.createElement("div");
+tagContainer.className="tags";
+
+tags.forEach(tag=>{
+const badge=document.createElement("span");
+badge.className="tag";
+badge.textContent=tag;
+tagContainer.appendChild(badge);
+});
+
+const button=document.createElement("button");
+button.className="check"+(isWatched?" active":"");
+button.textContent=isWatched?"✓ WATCHED":"○ MARK WATCHED";
+
+button.onclick=()=>{
+if(watched.includes(index)){
+watched=watched.filter(x=>x!==index);
+}else{
+watched.push(index);
+}
+updateProgress();
+render();
+};
+
+info.append(meta,title,tagContainer,button);
+card.append(poster,info);
+list.appendChild(card);
+
+});
+
+document.getElementById("shownCount").textContent=shown+" / "+movies.length;
+
+}
 
 // =====================================
-// INITIALIZE
+// 6. EVENTS
+// =====================================
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filter").addEventListener("change",render);
+
+document.getElementById("resetButton").addEventListener("click",()=>{
+if(!confirm("Reset all watched progress?"))return;
+watched=[];
+updateProgress();
+render();
+});
+
+// =====================================
+// 7. INITIALIZE
 // =====================================
 
 updateProgress();
